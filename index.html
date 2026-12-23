@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalender Kegiatan Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Kalender Kegiatan Mahasiswa</h1>
+      <p>Cari kegiatan kampus yang sesuai dengan minatmu.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-label="Pencarian dan filter">
+      <label for="cari">Cari kegiatan</label>
+      <input type="search" id="cari" placeholder="Ketik kata kunci, mis. seminar">
+      <div class="filter" role="group" aria-label="Kategori">
+        <button type="button" data-kategori="Semua" aria-pressed="true">Semua</button>
+        <button type="button" data-kategori="Pengembangan diri" aria-pressed="false">Pengembangan diri</button>
+        <button type="button" data-kategori="Akademik" aria-pressed="false">Akademik</button>
+        <button type="button" data-kategori="Sosial" aria-pressed="false">Sosial</button>
+      </div>
+      <p id="jumlah" class="redup" aria-live="polite"></p>
+    </section>
+
+    <section id="kartu" class="grid" aria-label="Daftar kegiatan"></section>
+    <p id="kosong" class="kosong" hidden>Kegiatan tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+
+    <section id="bagian-jadwal">
+      <h2>Jadwal kegiatan</h2>
+      <table>
+        <thead><tr><th>Kegiatan</th><th>Waktu</th><th>Lokasi</th></tr></thead>
+        <tbody id="jadwal"></tbody>
+      </table>
+    </section>
+
+    <form id="form-minat" novalidate>
+      <h2>Sampaikan minatmu</h2>
+      <div class="dua">
+        <div>
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" autocomplete="name" required>
+          <small></small>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <small></small>
+        </div>
+      </div>
+      <div>
+        <label for="topik">Topik</label>
+        <select id="topik" name="topik" required>
+          <option value="">Pilih topik</option>
+          <option>Pendaftaran</option>
+          <option>Kolaborasi</option>
+          <option>Informasi jadwal</option>
+        </select>
+        <small></small>
+      </div>
+      <div>
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="pesan" rows="5" required></textarea>
+        <small></small>
+      </div>
+      <button type="submit" class="utama">Kirim minat</button>
+      <p id="sukses" role="status"></p>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
